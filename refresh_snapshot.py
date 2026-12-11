@@ -10,6 +10,7 @@ try:
     data=json.loads(payload)
     assert isinstance(data['items'],list) and data['items'] and len(data['items'])<=100
     assert isinstance(data['guides'],dict) and isinstance(data['editorial']['milestones'],list)
+    assert isinstance(data.get('background'),list), 'Older snapshot schema; retain complete bundled snapshot'
     assert isinstance(data['updatedAt'],str)
     for x in data['items']:assert all(isinstance(x[k],str) for k in ['id','title','excerpt','url','kind','publishedAt','source'])
     p.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
